@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const themes = ["dark", "light", "dusk"] as const;
 type Theme = (typeof themes)[number];
 
-const icons: Record<Theme, JSX.Element> = {
+const icons: Record<Theme, React.ReactNode> = {
   dark: (
     <svg viewBox="0 0 20 20" fill="currentColor" className="w-[18px] h-[18px]">
       <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
