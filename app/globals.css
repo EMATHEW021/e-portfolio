@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Dark (default) ── */
+:root,
+[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #f0f0f0;
+  --card: #111111;
+  --text-primary: #f0f0f0;
+  --text-secondary: #a0a0a0;
+  --text-muted: #555555;
+  --accent: #d4af37;
+  --glow: #00f0ff;
+  --green: #2d5016;
+  --border: rgba(255, 255, 255, 0.05);
+  --border-hover: rgba(212, 175, 55, 0.15);
+  --scrollbar: #222;
+  --selection-bg: rgba(212, 175, 55, 0.3);
+  --selection-text: #fff;
+  --nav-bg: rgba(10, 10, 10, 0.9);
+  --input-placeholder: #444;
+  --number-ghost: rgba(255, 255, 255, 0.03);
+  --number-ghost-hover: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Light ── */
+[data-theme="light"] {
+  --background: #faf8f4;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --text-muted: #999999;
+  --accent: #b8962e;
+  --glow: #0090aa;
+  --green: #4a8a2a;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(184, 150, 46, 0.25);
+  --scrollbar: #ccc;
+  --selection-bg: rgba(184, 150, 46, 0.3);
+  --selection-text: #1a1a1a;
+  --nav-bg: rgba(250, 248, 244, 0.9);
+  --input-placeholder: #bbb;
+  --number-ghost: rgba(0, 0, 0, 0.04);
+  --number-ghost-hover: rgba(0, 0, 0, 0.08);
+}
+
+/* ── Velvet Dusk ── */
+[data-theme="dusk"] {
+  --background: #0D0A1A;
+  --foreground: #F0ECF6;
+  --card: #1A1528;
+  --text-primary: #F0ECF6;
+  --text-secondary: #B8A9CC;
+  --text-muted: #5E5077;
+  --accent: #d4af37;
+  --glow: #C084FC;
+  --green: #7C3AED;
+  --border: rgba(240, 236, 246, 0.06);
+  --border-hover: rgba(212, 175, 55, 0.2);
+  --scrollbar: #2A2040;
+  --selection-bg: rgba(192, 132, 252, 0.3);
+  --selection-text: #F0ECF6;
+  --nav-bg: rgba(13, 10, 26, 0.9);
+  --input-placeholder: #5E5077;
+  --number-ghost: rgba(240, 236, 246, 0.03);
+  --number-ghost-hover: rgba(240, 236, 246, 0.06);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-gold: var(--accent);
+  --color-green: var(--green);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Selection */
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+/* Fade-in on scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stagger-children.visible > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(2) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(3) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(4) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(5) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(6) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(7) { transition-delay: 0.35s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(8) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(9) { transition-delay: 0.45s; opacity: 1; transform: translateY(0); }
+
+/* Nav links */
+.nav-link {
+  color: var(--text-secondary);
+}
+.nav-link:hover {
+  color: var(--accent);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
